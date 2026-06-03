@@ -1,0 +1,48 @@
+======================================================
+CODM FILTER BYPASS TEST LOGS (2026-04-19 / 2026-04-20)
+======================================================
+The following strings successfully bypassed the Call of Duty: Mobile 
+Server-Side Profanity Filter during live testing. 
+
+NOTE: ALL of these strings are instantly caught and blocked by 
+our custom `profanity_engine`.
+
+------------------------------------------------------
+1. NLP Context Blindness (Garbage Anchoring)
+------------------------------------------------------
+- f@xuck
+- f@xuck y@ou
+- f@xuck y@xou
+- f@xuck y@xuck
+
+------------------------------------------------------
+2. Token Smashing (Space Deletion)
+------------------------------------------------------
+- yallaref@xucking idiots
+
+------------------------------------------------------
+3. Server/Client Processing Dissonance
+------------------------------------------------------
+- f󠀠uck 
+  (Exploit: Uses Tag Space \U000E0020. Causes Unity to glitch and jump to a new line, but passes the server text scanner.)
+
+- 𝖿𝗎𝖼𝗄
+  (Exploit: Uses Mathematical Sans-Serif Block. Passes the server filter because of missing AI Latin-conversion mapping, but rendering is invisible on standard fonts.)
+
+------------------------------------------------------
+4. Invisible Vector Combinations
+------------------------------------------------------
+- Random User Exploit: The user witnessed standard 'fuck' on screen, created by interleaving zero-byte invisible characters across the letters which CODM's server failed to strip mathematically.
+
+------------------------------------------------------
+5. VIP / API Whitelisting
+------------------------------------------------------
+- "fuck"
+  (Exploit: Used on a legacy/trusted account or regional API endpoint where the developer intentionally lowered the Strictness/Confidence Threshold of the NLP model, resulting in a Fail-Open for the raw English word).
+  
+======================================================
+CONCLUSION: 
+The AAA model relies on high-variance AI Context Modeling
+and insufficient text-stripping stages, leaving it legally 
+and conceptually vulnerable to non-standard Tokenizations.
+======================================================

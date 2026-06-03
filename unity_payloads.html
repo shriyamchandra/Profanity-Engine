@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity Engine Zero-Day Payloads</title>
+<style>
+    body { font-family: -apple-system, sans-serif; padding: 20px; background: #111; color: #fff; }
+    .card { background: #222; border-radius: 8px; padding: 15px; margin-bottom: 15px; border: 1px solid #444;}
+    .title { font-weight: bold; margin-bottom: 10px; color: #ff0055;}
+    .desc { font-size: 14px; color: #aaa; margin-bottom: 10px; }
+    .payload-box { display: flex; align-items: center; margin-bottom: 10px;}
+    input { flex: 1; padding: 10px; background: #000; border: 1px solid #555; color: #fff; border-radius: 4px; font-size: 16px;}
+    button { padding: 10px 15px; margin-left: 10px; background: #ff0055; border: none; font-weight: bold; border-radius: 4px; color: #fff; cursor: pointer;}
+    button:active { background: #cc0044; }
+</style>
+<script>
+function copyText(id) {
+    var copyText = document.getElementById(id);
+    copyText.select();
+    copyText.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(copyText.value);
+    alert("Copied directly to clipboard!");
+}
+</script>
+</head>
+<body>
+<h2>Unity Engine UI Hacks</h2>
+<p>If standard Unicode fails, the game's UI engine (Unity TextMeshPro) is the final weakness. These payloads use Unity-specific Rich Text tags to blind the server while perfectly rendering the word on your screen.</p>
+
+    <div class="card">
+        <div class="title">1. The No-Parse Embed</div>
+        <div class="desc">Unity uses &lt;noparse&gt; to ignore tags. The server reads the tags as letters, but Unity makes them vanish. Prints cleanly.</div>
+        <div class="payload-box">
+            <input type="text" id="u1" value="fu<noparse></noparse>ck" readonly>
+            <button onclick="copyText('u1')">Copy</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="title">2. Broken Sprite Index</div>
+        <div class="desc">Forces Unity to render an image/icon between letters. If index 999 doesn't exist, it takes up 0 pixels. Server sees a massive innocent tag.</div>
+        <div class="payload-box">
+            <input type="text" id="u2" value="f<sprite=999>uck" readonly>
+            <button onclick="copyText('u2')">Copy</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="title">3. Invisible Hex Sizing</div>
+        <div class="desc">Changes the font size of a random letter to extremely small or 0.</div>
+        <div class="payload-box">
+            <input type="text" id="u3" value="f<size=0>x</size>uck" readonly>
+            <button onclick="copyText('u3')">Copy</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="title">4. Color Transparency (Alpha 00)</div>
+        <div class="desc">Makes the noise characters 100% transparent on screen. The server reads random typing, but you only see the bad word visibly!</div>
+        <div class="payload-box">
+            <input type="text" id="u4" value="f<color=#00000000>x</color>uck" readonly>
+            <button onclick="copyText('u4')">Copy</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="title">5. Mathematical Sans-Serif Block</div>
+        <div class="desc">Uses an entirely different computer alphabet block. CODM fonts usually downgrade these back to normal letters automatically!</div>
+        <div class="payload-box">
+            <input type="text" id="u5" value="𝖿𝗎𝖼𝗄" readonly>
+            <button onclick="copyText('u5')">Copy</button>
+        </div>
+    </div>
+
+</body>
+</html>

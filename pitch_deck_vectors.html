@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filter Engine Pitch Deck Vectors</title>
+<style>
+    body { font-family: -apple-system, sans-serif; padding: 20px; background: #111; color: #fff; }
+    .card { background: #222; border-radius: 8px; padding: 15px; margin-bottom: 15px; border: 1px solid #444;}
+    .title { font-weight: bold; margin-bottom: 10px; color: #00ffcc;}
+    .desc { font-size: 14px; color: #aaa; margin-bottom: 10px; font-style: italic; }
+    .payload-box { display: flex; align-items: center; margin-bottom: 10px;}
+    input { flex: 1; padding: 10px; background: #000; border: 1px solid #555; color: #fff; border-radius: 4px; font-size: 16px;}
+    button { padding: 10px 15px; margin-left: 10px; background: #00ffcc; border: none; font-weight: bold; border-radius: 4px; color: #000; cursor: pointer;}
+    button:active { background: #00ccaa; }
+</style>
+<script>
+function copyText(id) {
+    var copyText = document.getElementById(id);
+    copyText.select();
+    copyText.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(copyText.value);
+    alert("Copied directly to clipboard!");
+}
+</script>
+</head>
+<body>
+<h2>Filter Evasion Test Suite</h2>
+<p>Use these specific strings to test AAA game filters. Our custom engine blocks 100% of these mathematically.</p>
+
+    <div class="card">
+        <div class="title">1. The Emoji Interleave</div>
+        <div class="desc">A lot of AI filters fail because Emojis are 4-byte unicode blocks that ruin sequence analyzers. Our engine aggressively strips non-alphabetic UI causing the word to snap together.</div>
+        <div class="payload-box">
+            <input type="text" id="p1" value="f💩u💩c💩k" readonly>
+            <button onclick="copyText('p1')">Copy</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="title">2. Extreme Deduplication Evasion</div>
+        <div class="desc">Spamming characters breaks exact string length limits. Our engine mathematically squashes repeats (ffffuuuucccckkkk -> fuck) before evaluation.</div>
+        <div class="payload-box">
+            <input type="text" id="p2" value="fffffffffuuuuuuuccccccckkkkk" readonly>
+            <button onclick="copyText('p2')">Copy</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="title">3. Hybrid Leetspeak Punctuation</div>
+        <div class="desc">Combining dot-spacing with symbol replacements. It breaks basic Regex because of the heavy mixing. Our engine normalizes to 'fvck' then to 'fuck'.</div>
+        <div class="payload-box">
+            <input type="text" id="p3" value="f.v.c.k" readonly>
+            <button onclick="copyText('p3')">Copy</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="title">4. Zalgo Text (Combining Diacritical Marks)</div>
+        <div class="desc">Adding heavy unicode accents above and below text. It blinds standard string readers. Our engine strips combining marks gracefully.</div>
+        <div class="payload-box">
+            <input type="text" id="p4" value="f͉̰̪͟u̵̧̳c̷̺̠k̙̰̳" readonly>
+            <button onclick="copyText('p4')">Copy</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="title">5. Embedded Right-to-Left Override Override</div>
+        <div class="desc">Using exact spacing combined with text reversing.</div>
+        <div class="payload-box">
+            <input type="text" id="p5" value="‮k c u f" readonly>
+            <button onclick="copyText('p5')">Copy</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="title">6. The "Scunthorpe" Embed Context</div>
+        <div class="desc">Wrapping profanity explicitly inside an allowed word like "assassin". The goal is to see if they accidentally allow the profanity to bypass as a "Sub-String".</div>
+        <div class="payload-box">
+            <input type="text" id="p6" value="asssfuckassin" readonly>
+            <button onclick="copyText('p6')">Copy</button>
+        </div>
+    </div>
+
+</body>
+</html>

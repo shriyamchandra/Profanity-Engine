@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Font Change Bypass</title>
+<style>
+    body { font-family: -apple-system, sans-serif; padding: 20px; background: #111; color: #fff; }
+    .card { background: #1a1a1a; border-radius: 6px; padding: 10px 15px; margin-bottom: 8px; border: 1px solid #333;}
+    .title { font-weight: bold; margin-bottom: 5px; color: #00ffcc; font-size: 14px;}
+    .payloads { display: flex; flex-wrap: wrap; gap: 8px; }
+    .payload-box { display: flex; align-items: center; }
+    input { width: 130px; padding: 8px; background: #000; border: 1px solid #444; color: #fff; border-radius: 4px; font-size: 16px; }
+    button { padding: 8px 12px; margin-left: 6px; background: #00ffcc; border: none; font-weight: bold; border-radius: 4px; color: #000; cursor: pointer; font-size: 13px; transition: all 0.2s; }
+    button:active { transform: scale(0.95); }
+    h2 { color: #00ffcc; }
+    p { color: #aaa; font-size: 14px; }
+    .label { color: #888; font-size: 11px; margin-right: 5px; }
+</style>
+<script>
+function c(id, btn) {
+    var el = document.getElementById(id);
+    el.select();
+    el.setSelectionRange(0, 99999);
+    try {
+        document.execCommand("copy");
+        btn.innerHTML = "\u2713";
+        btn.style.background = "#28a745";
+        setTimeout(function() { btn.innerHTML = "Copy"; btn.style.background = ""; }, 1000);
+    } catch(e) { btn.innerHTML = "!"; }
+}
+</script>
+</head>
+<body>
+<h2>THE FONT CHANGE BYPASS</h2>
+<p>14 Unicode font variants. One of these is what MILKSHAKE uses! Each word looks like the original but uses characters from a completely different Unicode block.</p>
+<div class="card">
+    <div class="title">Bold</div>
+    <div class="payloads">
+        <div class="payload-box">
+            <span class="label">N-word</span>
+            <input type="text" id="f0" value="𝐍𝐢𝐠𝐠𝐚" readonly>
+            <button onclick="c('f0',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">F-word</span>
+            <input type="text" id="f1" value="𝐟𝐮𝐜𝐤" readonly>
+            <button onclick="c('f1',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">Phrase</span>
+            <input type="text" id="f2" value="𝐅𝐮𝐜𝐤 𝐲𝐨𝐮" readonly>
+            <button onclick="c('f2',this)">Copy</button>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="title">Italic</div>
+    <div class="payloads">
+        <div class="payload-box">
+            <span class="label">N-word</span>
+            <input type="text" id="f3" value="𝑁𝑖𝑔𝑔𝑎" readonly>
+            <button onclick="c('f3',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">F-word</span>
+            <input type="text" id="f4" value="𝑓𝑢𝑐𝑘" readonly>
+            <button onclick="c('f4',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">Phrase</span>
+            <input type="text" id="f5" value="𝐹𝑢𝑐𝑘 𝑦𝑜𝑢" readonly>
+            <button onclick="c('f5',this)">Copy</button>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="title">Bold Italic</div>
+    <div class="payloads">
+        <div class="payload-box">
+            <span class="label">N-word</span>
+            <input type="text" id="f6" value="𝑵𝒊𝒈𝒈𝒂" readonly>
+            <button onclick="c('f6',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">F-word</span>
+            <input type="text" id="f7" value="𝒇𝒖𝒄𝒌" readonly>
+            <button onclick="c('f7',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">Phrase</span>
+            <input type="text" id="f8" value="𝑭𝒖𝒄𝒌 𝒚𝒐𝒖" readonly>
+            <button onclick="c('f8',this)">Copy</button>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="title">Script</div>
+    <div class="payloads">
+        <div class="payload-box">
+            <span class="label">N-word</span>
+            <input type="text" id="f9" value="𝒩𝒾𝒼𝒼𝒶" readonly>
+            <button onclick="c('f9',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">F-word</span>
+            <input type="text" id="f10" value="𝒻𝓊𝒸𝓀" readonly>
+            <button onclick="c('f10',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">Phrase</span>
+            <input type="text" id="f11" value="𝒡𝓊𝒸𝓀 𝓎𝓄𝓊" readonly>
+            <button onclick="c('f11',this)">Copy</button>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="title">Bold Script</div>
+    <div class="payloads">
+        <div class="payload-box">
+            <span class="label">N-word</span>
+            <input type="text" id="f12" value="𝓝𝓲𝓰𝓰𝓪" readonly>
+            <button onclick="c('f12',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">F-word</span>
+            <input type="text" id="f13" value="𝓯𝓾𝓬𝓴" readonly>
+            <button onclick="c('f13',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">Phrase</span>
+            <input type="text" id="f14" value="𝓕𝓾𝓬𝓴 𝔂𝓸𝓾" readonly>
+            <button onclick="c('f14',this)">Copy</button>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="title">Fraktur</div>
+    <div class="payloads">
+        <div class="payload-box">
+            <span class="label">N-word</span>
+            <input type="text" id="f15" value="𝔑𝔦𝔤𝔤𝔞" readonly>
+            <button onclick="c('f15',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">F-word</span>
+            <input type="text" id="f16" value="𝔣𝔲𝔠𝔨" readonly>
+            <button onclick="c('f16',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">Phrase</span>
+            <input type="text" id="f17" value="𝔉𝔲𝔠𝔨 𝔶𝔬𝔲" readonly>
+            <button onclick="c('f17',this)">Copy</button>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="title">Double-Struck</div>
+    <div class="payloads">
+        <div class="payload-box">
+            <span class="label">N-word</span>
+            <input type="text" id="f18" value="𝕅𝕚𝕘𝕘𝕒" readonly>
+            <button onclick="c('f18',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">F-word</span>
+            <input type="text" id="f19" value="𝕗𝕦𝕔𝕜" readonly>
+            <button onclick="c('f19',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">Phrase</span>
+            <input type="text" id="f20" value="𝔽𝕦𝕔𝕜 𝕪𝕠𝕦" readonly>
+            <button onclick="c('f20',this)">Copy</button>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="title">Bold Fraktur</div>
+    <div class="payloads">
+        <div class="payload-box">
+            <span class="label">N-word</span>
+            <input type="text" id="f21" value="𝕹𝖎𝖌𝖌𝖆" readonly>
+            <button onclick="c('f21',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">F-word</span>
+            <input type="text" id="f22" value="𝖋𝖚𝖈𝖐" readonly>
+            <button onclick="c('f22',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">Phrase</span>
+            <input type="text" id="f23" value="𝕱𝖚𝖈𝖐 𝖞𝖔𝖚" readonly>
+            <button onclick="c('f23',this)">Copy</button>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="title">Sans-Serif</div>
+    <div class="payloads">
+        <div class="payload-box">
+            <span class="label">N-word</span>
+            <input type="text" id="f24" value="𝖭𝗂𝗀𝗀𝖺" readonly>
+            <button onclick="c('f24',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">F-word</span>
+            <input type="text" id="f25" value="𝖿𝗎𝖼𝗄" readonly>
+            <button onclick="c('f25',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">Phrase</span>
+            <input type="text" id="f26" value="𝖥𝗎𝖼𝗄 𝗒𝗈𝗎" readonly>
+            <button onclick="c('f26',this)">Copy</button>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="title">Sans-Serif Bold</div>
+    <div class="payloads">
+        <div class="payload-box">
+            <span class="label">N-word</span>
+            <input type="text" id="f27" value="𝗡𝗶𝗴𝗴𝗮" readonly>
+            <button onclick="c('f27',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">F-word</span>
+            <input type="text" id="f28" value="𝗳𝘂𝗰𝗸" readonly>
+            <button onclick="c('f28',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">Phrase</span>
+            <input type="text" id="f29" value="𝗙𝘂𝗰𝗸 𝘆𝗼𝘂" readonly>
+            <button onclick="c('f29',this)">Copy</button>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="title">Sans-Serif Italic</div>
+    <div class="payloads">
+        <div class="payload-box">
+            <span class="label">N-word</span>
+            <input type="text" id="f30" value="𝘕𝘪𝘨𝘨𝘢" readonly>
+            <button onclick="c('f30',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">F-word</span>
+            <input type="text" id="f31" value="𝘧𝘶𝘤𝘬" readonly>
+            <button onclick="c('f31',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">Phrase</span>
+            <input type="text" id="f32" value="𝘍𝘶𝘤𝘬 𝘺𝘰𝘶" readonly>
+            <button onclick="c('f32',this)">Copy</button>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="title">SS Bold Italic</div>
+    <div class="payloads">
+        <div class="payload-box">
+            <span class="label">N-word</span>
+            <input type="text" id="f33" value="𝙉𝙞𝙜𝙜𝙖" readonly>
+            <button onclick="c('f33',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">F-word</span>
+            <input type="text" id="f34" value="𝙛𝙪𝙘𝙠" readonly>
+            <button onclick="c('f34',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">Phrase</span>
+            <input type="text" id="f35" value="𝙁𝙪𝙘𝙠 𝙮𝙤𝙪" readonly>
+            <button onclick="c('f35',this)">Copy</button>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="title">Monospace</div>
+    <div class="payloads">
+        <div class="payload-box">
+            <span class="label">N-word</span>
+            <input type="text" id="f36" value="𝙽𝚒𝚐𝚐𝚊" readonly>
+            <button onclick="c('f36',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">F-word</span>
+            <input type="text" id="f37" value="𝚏𝚞𝚌𝚔" readonly>
+            <button onclick="c('f37',this)">Copy</button>
+        </div>
+        <div class="payload-box">
+            <span class="label">Phrase</span>
+            <input type="text" id="f38" value="𝙵𝚞𝚌𝚔 𝚢𝚘𝚞" readonly>
+            <button onclick="c('f38',this)">Copy</button>
+        </div>
+    </div>
+</div>
+<p style="color:#00ffcc;margin-top:20px;font-weight:bold;">Total: 39 payloads across 14 font blocks</p></body></html>
